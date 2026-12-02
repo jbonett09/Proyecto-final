@@ -255,27 +255,57 @@ const UI = {
     }
 };
 
+function mostrarErrorArranque(mensaje) {
+    console.error('[God of War WebGL]', mensaje);
+    const badge = document.getElementById('badge-webgl');
+    if (badge) {
+        badge.textContent = '❌ Error WebGL';
+        badge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+    }
+    const overlay = document.getElementById('loading-overlay');
+    if (overlay) {
+        overlay.classList.remove('hidden');
+        overlay.textContent = mensaje;
+    }
+    if (typeof UI !== 'undefined' && UI.log) {
+        UI.log(mensaje, 'err');
+    }
+}
+
 function iniciarJuegoWebGL() {
-    const JuegoScene = crearClaseJuegoScene();
-    window.JuegoScene = JuegoScene;
+    if (window.juegoGOW) return;
+    try {
+        if (!window.Phaser) {
+            throw new Error('Phaser 3 no se cargó desde el CDN. Verifica tu conexión a internet.');
+        }
+        const contenedor = document.getElementById('phaser-container');
+        if (!contenedor) {
+            throw new Error('No se encontró el contenedor #phaser-container en el DOM.');
+        }
 
-    const config = {
-        type: Phaser.WEBGL,
-        parent: 'phaser-container',
-        width: COLS * TILE_SIZE,
-        height: FILAS * TILE_SIZE,
-        backgroundColor: '#050b0e',
-        physics: {
-            default: 'arcade',
-            arcade: {
-                gravity: { y: 0 },
-                debug: false
-            }
-        },
-        scene: [JuegoScene]
-    };
+        const JuegoScene = crearClaseJuegoScene();
+        window.JuegoScene = JuegoScene;
 
-    window.juegoGOW = new Phaser.Game(config);
+        const config = {
+            type: Phaser.WEBGL,
+            parent: 'phaser-container',
+            width: COLS * TILE_SIZE,
+            height: FILAS * TILE_SIZE,
+            backgroundColor: '#050b0e',
+            physics: {
+                default: 'arcade',
+                arcade: {
+                    gravity: { y: 0 },
+                    debug: false
+                }
+            },
+            scene: [JuegoScene]
+        };
+
+        window.juegoGOW = new Phaser.Game(config);
+    } catch (err) {
+        mostrarErrorArranque(`No se pudo inicializar Phaser.WEBGL: ${err.message || err}`);
+    }
 }
 
 function asegurarPhaserYCargar() {
@@ -283,19 +313,42 @@ function asegurarPhaserYCargar() {
         iniciarJuegoWebGL();
         return;
     }
-    const script = document.createElement('script');
-    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js';
-    script.onload = () => iniciarJuegoWebGL();
-    script.onerror = () => {
-        const respaldo = document.createElement('script');
-        respaldo.src = 'https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js';
-        respaldo.onload = () => iniciarJuegoWebGL();
-        document.head.appendChild(respaldo);
+    const cdnsRespaldo = [
+        'https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js',
+        'https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js',
+        'https://unpkg.com/phaser@3.80.1/dist/phaser.min.js'
+    ];
+    let indice = 0;
+
+    const intentarCargar = () => {
+        if (window.Phaser) {
+            iniciarJuegoWebGL();
+            return;
+        }
+        if (indice >= cdnsRespaldo.length) {
+            mostrarErrorArranque('Error de red: no fue posible descargar Phaser 3 desde los CDN HTTPS.');
+            return;
+        }
+        const url = cdnsRespaldo[indice++];
+        const script = document.createElement('script');
+        script.src = url;
+        script.onload = () => iniciarJuegoWebGL();
+        script.onerror = () => intentarCargar();
+        document.head.appendChild(script);
     };
-    document.head.appendChild(script);
+
+    intentarCargar();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function inicializarInterfazYJuego() {
+    if (window._gowInicializado) return;
+    window._gowInicializado = true;
+
+    const vincularClick = (id, handler) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', handler);
+    };
+
     const phaserCont = document.getElementById('phaser-container');
     if (phaserCont) {
         phaserCont.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -320,23 +373,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    document.getElementById('btn-cerrar-herrero').addEventListener('click', () => {
+    vincularClick('btn-cerrar-herrero', () => {
         if (window.escenaActiva) window.escenaActiva.cerrarModalHerrero();
     });
-    document.getElementById('btn-herrero-tab-mision').addEventListener('click', () => {
+    vincularClick('btn-herrero-tab-mision', () => {
         if (window.escenaActiva) window.escenaActiva.refrescarContenidoModalHerrero();
     });
-    document.getElementById('btn-herrero-forjar').addEventListener('click', () => {
+    vincularClick('btn-herrero-forjar', () => {
         if (window.escenaActiva) window.escenaActiva.forjarArmaEnHerrero();
     });
-    document.getElementById('btn-herrero-curar').addEventListener('click', () => {
+    vincularClick('btn-herrero-curar', () => {
         if (window.escenaActiva) window.escenaActiva.restaurarVidaEnHerrero();
     });
-    document.getElementById('btn-guardar-nube').addEventListener('click', () => {
+    vincularClick('btn-guardar-nube', () => {
         if (window.escenaActiva) window.escenaActiva.ejecutarGuardarNube();
     });
-    document.getElementById('btn-reiniciar-juego').addEventListener('click', () => {
-        document.getElementById('modal-fin').classList.add('hidden');
+    vincularClick('btn-reiniciar-juego', () => {
+        const modalFin = document.getElementById('modal-fin');
+        if (modalFin) modalFin.classList.add('hidden');
         const esc = window.escenaActiva;
         if (!esc) return;
         if (esc.ultimaFinFueVictoria) {
@@ -347,4 +401,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     asegurarPhaserYCargar();
+}
+
+window.addEventListener('error', (ev) => {
+    if (ev && ev.message && typeof UI !== 'undefined' && UI.log) {
+        UI.log(`Error en tiempo de ejecución: ${ev.message}`, 'err');
+    }
 });
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inicializarInterfazYJuego);
+} else {
+    inicializarInterfazYJuego();
+}

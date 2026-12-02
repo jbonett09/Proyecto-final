@@ -11,7 +11,10 @@ function crearClaseJuegoScene() {
         create() {
             window.escenaActiva = this;
             const overlay = document.getElementById('loading-overlay');
-            if (overlay) overlay.remove();
+            if (overlay) {
+                overlay.classList.add('hidden');
+                overlay.remove();
+            }
 
             const esWebGL = this.sys.game.renderer.type === Phaser.WEBGL;
             const badge = document.getElementById('badge-webgl');

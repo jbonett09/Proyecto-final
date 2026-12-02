@@ -310,23 +310,24 @@
         </aside>
     </main>
 
-    <!-- Orden estricto de dependencias (ES6+ clásico sin import/export ni type="module") -->
-    <!-- 1. Datos de los 4 Reinos -->
-    <script src="src/data/reinos.js"></script>
+    <!-- Motor gráfico Phaser 3 (HTTPS CDN cargado antes de la escena y src/main.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
 
-    <!-- 2. Clases Abstractas (2) -->
+    <!-- Orden estricto de dependencias (rutas relativas ES6+ sin import/export ni type="module") -->
+    <!-- 1. Clases Abstractas (2) -->
     <script src="src/abstracts/Entidad.js"></script>
     <script src="src/abstracts/ElementoEscenario.js"></script>
 
-    <!-- 3. Interfaces (2) -->
+    <!-- 2. Interfaces (2) -->
     <script src="src/interfaces/IAtacante.js"></script>
     <script src="src/interfaces/IInteractuable.js"></script>
 
-    <!-- 4. Patrones Strategy y Observer -->
+    <!-- 3. Patrones de Diseño (3: Strategy, Observer, Factory Method) -->
     <script src="src/patterns/EstrategiaArma.js"></script>
     <script src="src/patterns/GestorEventos.js"></script>
+    <script src="src/patterns/FabricaEntidades.js"></script>
 
-    <!-- 5. Clases del Modelo (10) -->
+    <!-- 4. Clases del Modelo (10) -->
     <script src="src/models/Arma.js"></script>
     <script src="src/models/Personaje.js"></script>
     <script src="src/models/Aliado.js"></script>
@@ -338,20 +339,20 @@
     <script src="src/models/ZonaJuego.js"></script>
     <script src="src/models/Reino.js"></script>
 
-    <!-- 6. Patrón Factory Method -->
-    <script src="src/patterns/FabricaEntidades.js"></script>
+    <!-- 5. Datos de los 4 Reinos -->
+    <script src="src/data/reinos.js"></script>
 
-    <!-- 7. Gráficos y Ambientación WebGL -->
+    <!-- 6. Gráficos y Ambientación WebGL -->
     <script src="src/graphics/texturas.js"></script>
 
-    <!-- 8. Controladores de Casos de Uso (5) -->
+    <!-- 7. Controladores de Casos de Uso (5) -->
     <script src="src/controllers/ControladorExploracion.js"></script>
     <script src="src/controllers/ControladorCombate.js"></script>
     <script src="src/controllers/ControladorForja.js"></script>
     <script src="src/controllers/ControladorMisiones.js"></script>
     <script src="src/controllers/ControladorReinos.js"></script>
 
-    <!-- 9. Escena Principal Phaser y Arranque WebGL -->
+    <!-- 8. Escena Principal Phaser y Arranque WebGL -->
     <script src="src/scenes/JuegoScene.js"></script>
     <script src="src/main.js"></script>
 </body>

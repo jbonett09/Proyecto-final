@@ -23,6 +23,28 @@ canvas {
     margin-right: auto;
 }
 
+#phaser-container {
+    width: 100%;
+    min-height: 360px;
+    aspect-ratio: 704 / 512;
+    position: relative;
+    background-color: #050b0e;
+}
+
+#loading-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 10;
+}
+
+#loading-overlay.hidden {
+    display: none;
+}
+
 .uc-pulse {
     animation: ucGlow 0.85s ease-out;
 }
