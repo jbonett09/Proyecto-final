@@ -1,10 +1,7 @@
-================================================================================
 GOD OF WAR 2D WEBGL - LABERINTO DE LOS REINOS
 Arquitectura Orientada a Objetos Modular (JavaScript ES6+ y Phaser 3 WebGL)
-================================================================================
 
 1. DESCRIPCION GENERAL DEL PROYECTO
---------------------------------------------------------------------------------
 God of War 2D WebGL: Laberinto de los Reinos es un videojuego de accion y
 exploracion 2D renderizado obligatoriamente con Phaser.WEBGL y texturas
 procedurales generadas por codigo en GPU, sin dependencias de empaquetadores ni
@@ -26,7 +23,6 @@ de postura, Furia Espartana, forja de herreros, cofres, misiones con recompensa
 y guardado en almacenamiento local.
 
 2. ENLACES DEL PROYECTO
---------------------------------------------------------------------------------
 - Repositorio en GitHub:
   https://github.com/jbonett09/Proyecto-final
 
@@ -34,7 +30,6 @@ y guardado en almacenamiento local.
   https://jbonett09.github.io/Proyecto-final/
 
 3. INSTRUCCIONES DE EJECUCION (LOCAL Y WEB)
---------------------------------------------------------------------------------
 A. Ejecucion web (GitHub Pages):
    1. Abrir https://jbonett09.github.io/Proyecto-final/ en un navegador moderno
       con aceleracion WebGL habilitada (Chrome, Edge, Firefox o Brave).
@@ -59,7 +54,6 @@ C. Controles principales:
    - ESC                  : Cerrar menu de herrero
 
 4. ESTRUCTURA DE CARPETAS Y MODULOS
---------------------------------------------------------------------------------
 - index.html                      : Punto de entrada y carga ordenada de scripts
 - css/styles.css                  : Estilos del HUD, menus y contenedor WebGL
 - src/abstracts/                  : 2 clases abstractas base
@@ -74,7 +68,6 @@ C. Controles principales:
 - diagramas/                      : Diagramas UML (.puml y .svg) de casos de uso y clases
 
 5. PATRONES DE DISENO EMPLEADOS (src/patterns/)
---------------------------------------------------------------------------------
 A. Factory Method (src/patterns/FabricaEntidades.js)
    - Clase: FabricaEntidades
    - Proposito: Centralizar la creacion de enemigos normales, sub-jefes, jefes
@@ -104,7 +97,6 @@ C. Observer (src/patterns/GestorEventos.js)
      ante enemigos derrotados, cofres/objetos recogidos y misiones completadas.
 
 6. CLASES ABSTRACTAS EMPLEADAS (src/abstracts/)
---------------------------------------------------------------------------------
 Ambas clases simulan abstraccion estricta en JavaScript ES6+ lanzando Error si
 se intenta instanciarlas directamente (new.target === ClaseAbstracta) y si las
 subclases no sobrescriben sus metodos abstractos:
@@ -122,7 +114,6 @@ B. ElementoEscenario (src/abstracts/ElementoEscenario.js)
    - Subclases: Cofre, PuertaPortal.
 
 7. INTERFACES EMPLEADAS (src/interfaces/)
---------------------------------------------------------------------------------
 Ambas interfaces definen contratos explicitos y validan en tiempo de ejecucion
 (mediante el metodo estatico verificar(instancia)) que cada clase implementadora
 posea todos los metodos requeridos:
@@ -140,7 +131,6 @@ B. IInteractuable (src/interfaces/IInteractuable.js)
    - Clases implementadoras: Herrero, Cofre, PuertaPortal.
 
 8. DIAGRAMAS UML DIGITALIZADOS (diagramas/)
---------------------------------------------------------------------------------
 - diagramas/casos_de_uso.svg y diagramas/casos_de_uso.puml:
   Actor Jugador, los 5 casos de uso y su relacion con ControladorExploracion,
   ControladorCombate, ControladorForja, ControladorMisiones y ControladorReinos.
@@ -149,4 +139,3 @@ B. IInteractuable (src/interfaces/IInteractuable.js)
   Las 2 clases abstractas, las 2 interfaces, las 10 clases del modelo, los 3
   patrones de diseno y los 5 controladores con sus atributos, metodos y
   relaciones UML de herencia, implementacion, asociacion y dependencia.
-================================================================================
