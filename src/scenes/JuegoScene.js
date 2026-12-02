@@ -25,26 +25,13 @@ function crearClaseJuegoScene() {
             this.gestorEventos = new GestorEventos();
             this.fabrica = new FabricaEntidades();
 
-            // Instanciación de modelos principales (Personaje + Arma con Strategy + Aliado)
+            // Instanciación de modelos principales en estado inicial de producción
             this.kratos = new Personaje(1, 'Kratos', 120, 155);
             this.kratos.agregarArma(this.fabrica.crearArma(1, 'Hacha Leviatán', 24, 1, 'Hielo'));
-            this.kratos.agregarArma(this.fabrica.crearArma(2, 'Espadas del Caos', 30, 1, 'Fuego'));
-            this.kratos.agregarArma(this.fabrica.crearArma(3, 'Espada del Olimpo', 36, 1, 'Divino'));
-
-            // Armas iniciales al máximo (Nv. 5) para conservar configuración actual de juego
-            this.kratos.armas.forEach((arma) => {
-                for (let i = 1; i < 5; i++) {
-                    arma.subirNivel();
-                }
-            });
-            this.kratos.llavesCamara = new Set([1]);
-            this.kratos.llavesBifrost = new Set([1, 3, 4]);
-            this.kratos.experiencia = 500;
-            this.kratos.materialesForja = 10;
 
             this.atreus = new Aliado(2, 'Atreus', 100, 168);
 
-            // Instanciación de los 4 Reinos, sus ZonaJuego y sus Misiones
+            // Instanciación de los 4 Reinos, sus ZonaJuego y sus Misiones (solo Midgard desbloqueado)
             this.reinos = {};
             this.misionesPorReino = {};
             this.cofresAbiertos = new Set();
@@ -55,7 +42,7 @@ function crearClaseJuegoScene() {
             this.ultimaFinFueVictoria = false;
 
             DATOS_REINOS.forEach((cfg) => {
-                const reino = new Reino(cfg.idReino, cfg.nombre, cfg.nivelRecomendado, true, 0);
+                const reino = new Reino(cfg.idReino, cfg.nombre, cfg.nivelRecomendado, cfg.idReino === 1, 0);
                 this.fabrica.crearZonasReino(cfg).forEach((zona) => reino.agregarZona(zona));
                 this.reinos[cfg.idReino] = reino;
                 this.misionesPorReino[cfg.idReino] = cfg.misionesDef.map(

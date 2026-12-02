@@ -131,27 +131,6 @@ const UI = {
 
         document.getElementById('ingame-nivel-txt').textContent = `⚔️ Nv. ${k.nivel}`;
 
-        const btnToggleJefe = document.getElementById('btn-toggle-jefe');
-        if (btnToggleJefe) {
-            btnToggleJefe.textContent = escena.enSalaJefe ? '🚪 Volver al Laberinto' : '⚔️ Ir a Sala Jefe';
-        }
-
-        const btnToggleSubJefe = document.getElementById('btn-toggle-subjefe');
-        if (btnToggleSubJefe) {
-            if (escena.idReinoActual === 4) {
-                btnToggleSubJefe.classList.remove('hidden');
-                btnToggleSubJefe.textContent = escena.enSalaSubJefe ? '🚪 Volver a Helheim' : '❄️ Ir a Cueva Sub-Boss';
-            } else if (escena.idReinoActual === 3) {
-                btnToggleSubJefe.classList.remove('hidden');
-                btnToggleSubJefe.textContent = escena.enSalaSubJefe ? '🚪 Volver a Alfheim' : '🧚 Ir a Sub-Boss Dual';
-            } else if (escena.idReinoActual === 2) {
-                btnToggleSubJefe.classList.remove('hidden');
-                btnToggleSubJefe.textContent = escena.enSalaSubJefe ? '🚪 Volver a Muspelheim' : '🔥 Ir a Gigante de Fuego';
-            } else {
-                btnToggleSubJefe.classList.add('hidden');
-            }
-        }
-
         const bossBox = document.getElementById('ingame-boss-box');
         const boss2Row = document.getElementById('ingame-boss2-row');
         const jefesVivos = (escena.enemigosLista || []).filter((e) => e.modelo && e.modelo.esJefe && e.modelo.estaVivo());
@@ -326,28 +305,19 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             const idR = Number(btn.dataset.reino);
             const esc = window.escenaActiva;
-            if (!esc || !esc.reinos[idR]) return;
+            if (!esc || !esc.reinos[idR] || esc.enTransicionJefe) return;
             if (!esc.reinos[idR].estaDesbloqueado) {
                 UI.log(`🔒 ${esc.reinos[idR].nombre} está bloqueado. Consigue la Llave del Bifröst del reino anterior.`, 'warn');
                 return;
             }
+            if (esc.enSalaJefe || esc.enSalaSubJefe) {
+                UI.log('⚔️ No puedes viajar entre reinos dentro de una cámara de jefe. Usa la puerta de salida.', 'warn');
+                return;
+            }
+            if (idR === esc.idReinoActual) return;
             UI.pulsarCasoUso('uc-reinos');
             esc.cargarEscenarioReino(idR, false);
         });
-    });
-
-    document.getElementById('btn-toggle-subjefe').addEventListener('click', () => {
-        const esc = window.escenaActiva;
-        if (!esc || (esc.idReinoActual !== 2 && esc.idReinoActual !== 3 && esc.idReinoActual !== 4)) return;
-        UI.pulsarCasoUso('uc-reinos');
-        esc.cargarEscenarioReino(esc.idReinoActual, false, null, false, !esc.enSalaSubJefe);
-    });
-
-    document.getElementById('btn-toggle-jefe').addEventListener('click', () => {
-        const esc = window.escenaActiva;
-        if (!esc) return;
-        UI.pulsarCasoUso('uc-reinos');
-        esc.cargarEscenarioReino(esc.idReinoActual, !esc.enSalaJefe);
     });
 
     document.getElementById('btn-cerrar-herrero').addEventListener('click', () => {
