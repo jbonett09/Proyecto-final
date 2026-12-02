@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="ucGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172542"/>
+      <stop offset="100%" stop-color="#0e172a"/>
+    </linearGradient>
+    <linearGradient id="ctrlGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221c35"/>
+      <stop offset="100%" stop-color="#131729"/>
+    </linearGradient>
+    <marker id="arrowSolid" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowDash" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#bgGrad)"/>
+
+  <!-- Título -->
+  <rect x="24" y="18" width="1152" height="64" rx="12" fill="#0d1526" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="600" y="45" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">DIAGRAMA DE CASOS DE USO · GOD OF WAR 2D WEBGL</text>
+  <text x="600" y="68" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" fill="#94a3b8">Actor Jugador, 5 Casos de Uso del Sistema y Vínculo Directo con sus 5 Controladores (src/controllers/)</text>
+
+  <!-- Actor: Jugador -->
+  <g transform="translate(86, 330)">
+    <rect x="-56" y="-28" width="112" height="170" rx="14" fill="#0d1526" stroke="#334155" stroke-width="1.2"/>
+    <circle cx="0" cy="14" r="20" fill="#172542" stroke="#38bdf8" stroke-width="2.6"/>
+    <line x1="0" y1="34" x2="0" y2="82" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="-26" y1="50" x2="26" y2="50" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="0" y1="82" x2="-22" y2="112" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="0" y1="82" x2="22" y2="112" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="0" y="133" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#e0f2fe">Jugador</text>
+  </g>
+
+  <!-- Límite del Sistema (5 Casos de Uso) -->
+  <rect x="235" y="104" width="445" height="610" rx="16" fill="#0b1324" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.65"/>
+  <text x="457" y="130" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#38bdf8">SISTEMA: GOD OF WAR · LABERINTO DE LOS REINOS</text>
+  <line x1="255" y1="142" x2="660" y2="142" stroke="#1e293b" stroke-width="1.2"/>
+
+  <!-- Paquete de Controladores -->
+  <rect x="780" y="104" width="388" height="610" rx="16" fill="#0d1222" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.65"/>
+  <text x="974" y="130" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fbbf24">CAPA DE CONTROLADORES (src/controllers/)</text>
+  <line x1="800" y1="142" x2="1148" y2="142" stroke="#1e293b" stroke-width="1.2"/>
+
+  <!-- Conectores Jugador -> Casos de Uso (bus limpio sin cruces) -->
+  <line x1="142" y1="400" x2="195" y2="400" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="195" y1="205" x2="195" y2="635" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="195" y1="205" x2="262" y2="205" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <line x1="195" y1="312" x2="262" y2="312" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <line x1="195" y1="420" x2="262" y2="420" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <line x1="195" y1="528" x2="262" y2="528" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <line x1="195" y1="635" x2="262" y2="635" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowSolid)"/>
+
+  <!-- CU1 + ControladorExploracion -->
+  <ellipse cx="457" cy="205" rx="190" ry="38" fill="url(#ucGrad)" stroke="#34d399" stroke-width="2"/>
+  <text x="457" y="201" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">CU1: Explorar Reinos</text>
+  <text x="457" y="219" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#a7f3d0">y Zonas Oscuras</text>
+
+  <line x1="647" y1="205" x2="806" y2="205" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <rect x="691" y="185" width="76" height="17" rx="4" fill="#09101f"/>
+  <text x="729" y="197" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#fcd34d">«gestiona»</text>
+
+  <rect x="812" y="167" width="328" height="76" rx="10" fill="url(#ctrlGrad)" stroke="#34d399" stroke-width="1.8"/>
+  <text x="976" y="186" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#6ee7b7">«control»</text>
+  <text x="976" y="206" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">ControladorExploracion</text>
+  <text x="976" y="226" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#94a3b8">iluminación, movimiento, cofres, guardado</text>
+
+  <!-- CU2 + ControladorCombate -->
+  <ellipse cx="457" cy="312" rx="190" ry="38" fill="url(#ucGrad)" stroke="#fb7185" stroke-width="2"/>
+  <text x="457" y="308" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">CU2: Combatir Enemigos</text>
+  <text x="457" y="326" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#fecdd3">y Jefes de Cámara</text>
+
+  <line x1="647" y1="312" x2="806" y2="312" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <rect x="691" y="292" width="76" height="17" rx="4" fill="#09101f"/>
+  <text x="729" y="304" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#fcd34d">«gestiona»</text>
+
+  <rect x="812" y="274" width="328" height="76" rx="10" fill="url(#ctrlGrad)" stroke="#fb7185" stroke-width="1.8"/>
+  <text x="976" y="293" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#fda4af">«control»</text>
+  <text x="976" y="313" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">ControladorCombate</text>
+  <text x="976" y="333" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#94a3b8">armas, escudo/parry, furia, IA jefes y Atreus</text>
+
+  <!-- CU3 + ControladorForja -->
+  <ellipse cx="457" cy="420" rx="190" ry="38" fill="url(#ucGrad)" stroke="#fbbf24" stroke-width="2"/>
+  <text x="457" y="416" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">CU3: Gestionar Forja, Curación</text>
+  <text x="457" y="434" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#fde68a">y Misiones con Herrero</text>
+
+  <line x1="647" y1="420" x2="806" y2="420" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <rect x="691" y="400" width="76" height="17" rx="4" fill="#09101f"/>
+  <text x="729" y="412" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#fcd34d">«gestiona»</text>
+
+  <rect x="812" y="382" width="328" height="76" rx="10" fill="url(#ctrlGrad)" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="976" y="401" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#fde047">«control»</text>
+  <text x="976" y="421" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">ControladorForja</text>
+  <text x="976" y="441" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#94a3b8">menú herrero, mejora de armas, curación 100%</text>
+
+  <!-- CU4 + ControladorMisiones -->
+  <ellipse cx="457" cy="528" rx="190" ry="38" fill="url(#ucGrad)" stroke="#c084fc" stroke-width="2"/>
+  <text x="457" y="524" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">CU4: Completar Misiones</text>
+  <text x="457" y="542" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#e9d5ff">y Reclamar Recompensas</text>
+
+  <line x1="647" y1="528" x2="806" y2="528" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <rect x="691" y="508" width="76" height="17" rx="4" fill="#09101f"/>
+  <text x="729" y="520" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#fcd34d">«gestiona»</text>
+
+  <rect x="812" y="490" width="328" height="76" rx="10" fill="url(#ctrlGrad)" stroke="#c084fc" stroke-width="1.8"/>
+  <text x="976" y="509" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#d8b4fe">«control»</text>
+  <text x="976" y="529" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">ControladorMisiones</text>
+  <text x="976" y="549" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#94a3b8">Observer de eventos, EXP, materiales, niveles</text>
+
+  <!-- CU5 + ControladorReinos -->
+  <ellipse cx="457" cy="635" rx="190" ry="38" fill="url(#ucGrad)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="457" y="631" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">CU5: Desbloquear Cámaras</text>
+  <text x="457" y="649" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#a5f3fc">y Viajar entre Reinos</text>
+
+  <line x1="647" y1="635" x2="806" y2="635" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <rect x="691" y="615" width="76" height="17" rx="4" fill="#09101f"/>
+  <text x="729" y="627" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#fcd34d">«gestiona»</text>
+
+  <rect x="812" y="597" width="328" height="76" rx="10" fill="url(#ctrlGrad)" stroke="#22d3ee" stroke-width="1.8"/>
+  <text x="976" y="616" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#67e8f9">«control»</text>
+  <text x="976" y="636" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">ControladorReinos</text>
+  <text x="976" y="656" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#94a3b8">llaves, puertas, portales Bifröst, checkpoints</text>
+
+  <!-- Pie informativo -->
+  <text x="600" y="740" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#64748b">Arquitectura Modular ES6+ · Phaser.WEBGL · 1 Actor · 5 Casos de Uso · 5 Clases Controlador</text>
+</svg>

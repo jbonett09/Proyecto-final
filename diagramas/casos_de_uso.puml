@@ -1,0 +1,61 @@
+@startuml casos_de_uso
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor #0b1120
+skinparam defaultFontName Inter
+skinparam defaultFontColor #e2e8f0
+skinparam packageStyle rectangle
+
+skinparam actor {
+    BackgroundColor #1e293b
+    BorderColor #38bdf8
+    FontColor #f8fafc
+}
+
+skinparam usecase {
+    BackgroundColor #111c33
+    BorderColor #38bdf8
+    FontColor #f8fafc
+    ArrowColor #94a3b8
+}
+
+skinparam class {
+    BackgroundColor #131c31
+    BorderColor #f59e0b
+    FontColor #f8fafc
+    HeaderBackgroundColor #1e293b
+}
+
+title Diagrama de Casos de Uso - God of War 2D WebGL (Laberinto de los Reinos)
+
+actor "Jugador" as Jugador
+
+rectangle "Sistema: God of War 2D WebGL" as Sistema {
+    usecase "CU1: Explorar Reinos\ny Zonas Oscuras" as CU1
+    usecase "CU2: Combatir Enemigos\ny Jefes de Cámara" as CU2
+    usecase "CU3: Gestionar Forja, Curación\ny Misiones con Herrero" as CU3
+    usecase "CU4: Completar Misiones\ny Reclamar Recompensas" as CU4
+    usecase "CU5: Desbloquear Cámaras\ny Viajar entre Reinos" as CU5
+}
+
+package "Controladores (src/controllers/)" {
+    class ControladorExploracion <<control>>
+    class ControladorCombate <<control>>
+    class ControladorForja <<control>>
+    class ControladorMisiones <<control>>
+    class ControladorReinos <<control>>
+}
+
+Jugador --> CU1
+Jugador --> CU2
+Jugador --> CU3
+Jugador --> CU4
+Jugador --> CU5
+
+CU1 ..> ControladorExploracion : <<gestiona>>
+CU2 ..> ControladorCombate : <<gestiona>>
+CU3 ..> ControladorForja : <<gestiona>>
+CU4 ..> ControladorMisiones : <<gestiona>>
+CU5 ..> ControladorReinos : <<gestiona>>
+
+@enduml

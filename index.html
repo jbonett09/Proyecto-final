@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God of War WebGL - Laberinto de los Reinos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-slate-950/90 border-b border-slate-800 px-4 py-1.5 flex flex-wrap items-center justify-between gap-2.5 sticky top-0 z-30 backdrop-blur">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center font-gow font-extrabold text-white text-lg shadow-lg shadow-sky-500/20">
+                Ω
+            </div>
+            <div>
+                <h1 class="font-gow font-extrabold text-base sm:text-lg tracking-wider text-slate-100 leading-tight">
+                    GOD OF WAR: LABERINTO DE LOS REINOS
+                </h1>
+                <p class="text-[11px] text-slate-400">
+                    Arquitectura POO Modular (2 Abstractas · 2 Interfaces · 10 Modelos · 5 Controladores · 3 Patrones)
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+            <div id="tabs-reinos" class="flex flex-wrap items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                <button data-reino="1" class="btn-reino px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-sky-600 text-white">
+                    1. Midgard
+                </button>
+                <button data-reino="2" class="btn-reino px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white">
+                    🔒 2. Muspelheim
+                </button>
+                <button data-reino="3" class="btn-reino px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white">
+                    🔒 3. Alfheim
+                </button>
+                <button data-reino="4" class="btn-reino px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white">
+                    🔒 4. Helheim
+                </button>
+            </div>
+
+            <button id="btn-toggle-subjefe" class="hidden px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-600/25 hover:bg-cyan-600/40 border border-cyan-500/40 text-cyan-300 transition">
+                ❄️ Ir a Cueva Sub-Boss
+            </button>
+
+            <button id="btn-toggle-jefe" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-600/25 hover:bg-rose-600/40 border border-rose-500/40 text-rose-300 transition">
+                ⚔️ Ir a Sala Jefe
+            </button>
+
+            <span id="badge-webgl" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                ⚡ Iniciando WebGL...
+            </span>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-[1440px] w-full mx-auto p-2 sm:p-3 grid grid-cols-1 lg:grid-cols-12 gap-3">
+
+        <section class="lg:col-span-8 flex flex-col gap-2">
+
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2.5 shadow-md">
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-lg shrink-0 mt-0.5">
+                        📜
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="mision-reino-tag" class="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">
+                                REINO 1: MIDGARD
+                            </span>
+                            <h2 id="mision-titulo" class="font-gow font-bold text-sm sm:text-base text-amber-300">
+                                Cargando misión...
+                            </h2>
+                        </div>
+                        <p id="mision-desc" class="text-xs text-slate-300 mt-0.5">
+                            Habla con el herrero [E] o explora el laberinto oscuro.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 ml-auto">
+                    <div id="mision-timer-box" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold">
+                        ⏱️ <span id="mision-timer-val">45s</span>
+                    </div>
+                    <div class="px-3 py-1 rounded-lg bg-slate-950 border border-slate-800 text-xs font-bold text-emerald-400">
+                        Progreso: <span id="mision-progreso">0 / 4</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-stage relative bg-slate-950 border border-slate-800 rounded-xl p-1.5 shadow-2xl">
+                <div id="phaser-container" class="w-full overflow-hidden rounded-xl relative">
+                    <div id="loading-overlay" class="py-28 text-center text-slate-400 text-sm">
+                        Inicializando motor WebGL y texturas de los Nueve Reinos...
+                    </div>
+                </div>
+
+                <div id="ingame-kratos-hud" class="absolute top-2 left-3 z-20 pointer-events-none flex items-center gap-2.5 bg-slate-950/45 backdrop-blur-[2px] border border-slate-700/40 rounded-full px-3 py-1 shadow-md opacity-75 transition-opacity duration-200">
+                    <span id="ingame-nivel-txt" class="text-[10px] font-bold text-sky-400 shrink-0">⚔️ Nv. 1</span>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[10px]">❤️</span>
+                        <div class="w-20 sm:w-24 h-2 bg-slate-900/80 rounded-full overflow-hidden border border-emerald-500/30">
+                            <div id="ingame-vida-bar" class="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-full transition-all duration-150" style="width: 100%"></div>
+                        </div>
+                        <span id="ingame-vida-txt" class="text-[10px] font-bold text-slate-100 tabular-nums">120 / 120</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[10px]">🔥</span>
+                        <div class="w-14 sm:w-16 h-1.5 bg-slate-900/80 rounded-full overflow-hidden border border-rose-500/30">
+                            <div id="ingame-furia-bar" class="h-full bg-gradient-to-r from-rose-600 to-amber-500 rounded-full transition-all duration-150" style="width: 35%"></div>
+                        </div>
+                        <span id="ingame-furia-txt" class="text-[10px] text-slate-200 tabular-nums">35 / 100</span>
+                    </div>
+                    <div id="ingame-postura-wrap" class="flex items-center gap-1">
+                        <span class="text-[10px]">🛡️</span>
+                        <div class="w-11 sm:w-14 h-1.5 bg-slate-900/80 rounded-full overflow-hidden border border-sky-400/35">
+                            <div id="ingame-postura-bar" class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 rounded-full transition-all duration-100" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ingame-boss-box" class="hidden absolute top-2 right-3 z-20 pointer-events-none flex flex-col gap-1 bg-slate-950/60 backdrop-blur-[2px] border border-rose-500/45 rounded-xl px-3 py-1.5 shadow-md opacity-75 transition-opacity duration-200 max-w-[54%]">
+                    <div class="flex items-center gap-2">
+                        <span id="ingame-boss-nombre" class="font-gow text-[11px] font-bold text-rose-300 truncate">💀 Jefe del Reino</span>
+                        <div class="w-24 sm:w-32 h-2 bg-slate-900/80 rounded-full overflow-hidden border border-rose-500/40 shrink-0">
+                            <div id="ingame-boss-vida-bar" class="h-full bg-gradient-to-r from-rose-700 via-red-500 to-amber-400 rounded-full transition-all duration-150" style="width: 100%"></div>
+                        </div>
+                        <span id="ingame-boss-vida-txt" class="text-amber-300 shrink-0 font-mono text-[10px] tabular-nums">360 / 360</span>
+                    </div>
+                    <div id="ingame-boss2-row" class="hidden flex items-center gap-2">
+                        <span id="ingame-boss2-nombre" class="font-gow text-[11px] font-bold text-cyan-300 truncate">✨ Sub-Boss 2</span>
+                        <div class="w-24 sm:w-32 h-2 bg-slate-900/80 rounded-full overflow-hidden border border-cyan-400/40 shrink-0">
+                            <div id="ingame-boss2-vida-bar" class="h-full bg-gradient-to-r from-cyan-600 via-sky-400 to-amber-300 rounded-full transition-all duration-150" style="width: 100%"></div>
+                        </div>
+                        <span id="ingame-boss2-vida-txt" class="text-cyan-200 shrink-0 font-mono text-[10px] tabular-nums">340 / 340</span>
+                    </div>
+                </div>
+
+                <div id="prompt-interaccion" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-slate-900/95 border border-amber-400/60 text-amber-200 text-xs font-semibold shadow-lg pointer-events-none">
+                    Presiona [E] para interactuar
+                </div>
+
+                <div id="modal-herrero" class="hidden absolute inset-0 z-30 bg-slate-950/85 backdrop-blur-sm rounded-xl flex items-center justify-center p-4">
+                    <div class="bg-slate-900 border border-amber-500/40 rounded-2xl max-w-lg w-full p-5 shadow-2xl flex flex-col gap-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl">⚒️</span>
+                                <div>
+                                    <h3 id="herrero-nombre" class="font-gow font-bold text-base text-amber-300">
+                                        Brok (Herrero Huldra)
+                                    </h3>
+                                    <p class="text-[11px] text-slate-400">Forja Rúnica · Misiones y Equipamiento</p>
+                                </div>
+                            </div>
+                            <button id="btn-cerrar-herrero" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
+                                ✕ Cerrar [ESC]
+                            </button>
+                        </div>
+
+                        <p id="herrero-saludo" class="text-xs text-slate-300 italic bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                            "¡Trae materiales y experiencia para forjar tu acero!"
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button id="btn-herrero-tab-mision" class="p-2.5 rounded-xl bg-sky-600/25 border border-sky-500/60 text-sky-200 text-xs font-bold hover:bg-sky-600/35 transition text-center">
+                                📜 Escoger Misión
+                            </button>
+                            <button id="btn-herrero-forjar" class="p-2.5 rounded-xl bg-amber-600/20 border border-amber-500/50 text-amber-200 text-xs font-bold hover:bg-amber-600/35 transition text-center">
+                                ⚒️ Mejorar Arma
+                                <span id="herrero-costo-txt" class="block text-[10px] font-normal text-amber-300/90 mt-0.5">
+                                    50 EXP + 1 ⚒️
+                                </span>
+                            </button>
+                            <button id="btn-herrero-curar" class="p-2.5 rounded-xl bg-emerald-600/20 border border-emerald-500/50 text-emerald-200 text-xs font-bold hover:bg-emerald-600/35 transition text-center">
+                                💚 Restaurar Vida
+                                <span class="block text-[10px] font-normal text-emerald-300/90 mt-0.5">
+                                    Salud al 100%
+                                </span>
+                            </button>
+                        </div>
+
+                        <div id="herrero-lista-misiones" class="flex flex-col gap-2 max-h-48 overflow-y-auto pr-1">
+                        </div>
+
+                        <div id="herrero-feedback" class="text-xs text-center font-medium text-sky-300 min-h-[18px]"></div>
+                    </div>
+                </div>
+
+                <div id="modal-fin" class="hidden absolute inset-0 z-40 bg-slate-950/90 backdrop-blur-md rounded-xl flex items-center justify-center p-4">
+                    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl flex flex-col gap-4">
+                        <div id="fin-icono" class="text-4xl">🏆</div>
+                        <h3 id="fin-titulo" class="font-gow font-extrabold text-xl text-amber-300">
+                            ¡Has Conquistado los Cuatro Reinos!
+                        </h3>
+                        <p id="fin-desc" class="text-xs text-slate-300 leading-relaxed">
+                            Kratos y Atreus han derrotado a todos los guardianes del Bifröst.
+                        </p>
+                        <button id="btn-reiniciar-juego" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg">
+                            Volver a Jugar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2">
+                    <div class="flex justify-between text-[11px] font-semibold mb-1">
+                        <span class="text-emerald-400">❤️ Salud (Entidad)</span>
+                        <span id="hud-vida-txt" class="text-slate-200">120 / 120</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden">
+                        <div id="hud-vida-bar" class="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 transition-all duration-150" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2">
+                    <div class="flex justify-between text-[11px] font-semibold mb-1">
+                        <span class="text-rose-400">🔥 Furia [R]</span>
+                        <span id="hud-furia-txt" class="text-slate-200">35 / 100</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden">
+                        <div id="hud-furia-bar" class="h-full bg-gradient-to-r from-rose-600 to-amber-500 transition-all duration-150" style="width: 35%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2 flex flex-col justify-center">
+                    <div class="text-[11px] text-slate-400 flex justify-between">
+                        <span>Arma [Q]</span>
+                        <span id="hud-nivel-kratos" class="text-sky-400 font-bold">Nv. 1 · 0 EXP</span>
+                    </div>
+                    <div id="hud-arma" class="text-xs font-bold text-slate-100 truncate mt-0.5">
+                        🪓 Hacha Leviatán (Nv.1)
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2 flex flex-col justify-center">
+                    <div class="text-[11px] text-slate-400 flex justify-between">
+                        <span>Forja &amp; Llaves</span>
+                        <span id="hud-materiales" class="text-amber-400 font-bold">⚒️ 0 Mat.</span>
+                    </div>
+                    <div id="hud-llaves" class="text-[11px] font-semibold text-slate-200 truncate mt-0.5">
+                        🗝️ Cámara: 0 · 🔑 Bifröst: 0/4
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                <div class="flex flex-wrap items-center gap-3">
+                    <span><kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded">WASD / Flechas</kbd> Mover</span>
+                    <span><kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded">ESPACIO / Clic Izq.</kbd> Atacar</span>
+                    <span><kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded">Clic Der. / Shift</kbd> Escudo / Parry</span>
+                    <span><kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded">Q</kbd> Cambiar Arma</span>
+                    <span><kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded">R</kbd> Furia Espartana</span>
+                    <span><kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded">E</kbd> Herrero / Cofre / Puerta</span>
+                    <span><kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded">G</kbd> Guardar Nube</span>
+                </div>
+                <button id="btn-guardar-nube" class="px-2.5 py-1 rounded-lg bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-500/40 text-indigo-300 font-semibold">
+                    ☁️ Guardar Partida [G]
+                </button>
+            </div>
+        </section>
+
+        <aside class="lg:col-span-4 flex flex-col gap-3">
+
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 shadow-md">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="font-gow font-bold text-xs uppercase tracking-wider text-sky-400">
+                        5 Casos de Uso y Controladores
+                    </h2>
+                    <span class="text-[10px] text-slate-400">Actor: Jugador</span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-1.5 text-[11px]">
+                    <div id="uc-exploracion" class="p-2 rounded-lg bg-slate-950/85 border border-slate-800 flex justify-between items-center gap-2">
+                        <span class="font-semibold text-slate-200">1. Explorar Reinos y Zonas Oscuras</span>
+                        <span class="text-[10px] font-mono text-emerald-400 shrink-0">CtrlExploracion</span>
+                    </div>
+                    <div id="uc-combate" class="p-2 rounded-lg bg-slate-950/85 border border-slate-800 flex justify-between items-center gap-2">
+                        <span class="font-semibold text-slate-200">2. Combatir Enemigos y Jefes</span>
+                        <span class="text-[10px] font-mono text-rose-400 shrink-0">CtrlCombate</span>
+                    </div>
+                    <div id="uc-forja" class="p-2 rounded-lg bg-slate-950/85 border border-slate-800 flex justify-between items-center gap-2">
+                        <span class="font-semibold text-slate-200">3. Forja, Curación y Herrero</span>
+                        <span class="text-[10px] font-mono text-amber-400 shrink-0">CtrlForja</span>
+                    </div>
+                    <div id="uc-misiones" class="p-2 rounded-lg bg-slate-950/85 border border-slate-800 flex justify-between items-center gap-2">
+                        <span class="font-semibold text-slate-200">4. Misiones y Recompensas</span>
+                        <span class="text-[10px] font-mono text-purple-400 shrink-0">CtrlMisiones</span>
+                    </div>
+                    <div id="uc-reinos" class="p-2 rounded-lg bg-slate-950/85 border border-slate-800 flex justify-between items-center gap-2">
+                        <span class="font-semibold text-slate-200">5. Cámaras y Viaje entre Reinos</span>
+                        <span class="text-[10px] font-mono text-cyan-400 shrink-0">CtrlReinos</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 shadow-md flex-1 flex flex-col">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="font-gow font-bold text-xs uppercase tracking-wider text-amber-400">
+                        Modelos POO &amp; Patrones en Vivo
+                    </h2>
+                    <span class="text-[10px] text-slate-400">Factory · Strategy · Observer</span>
+                </div>
+
+                <div id="panel-clases-uml" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 overflow-y-auto max-h-[295px] xl:max-h-[330px] pr-1 text-[10px] font-mono">
+                </div>
+
+                <div class="mt-3 pt-2 border-t border-slate-800">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                        Registro de Ejecución en Tiempo Real
+                    </div>
+                    <div id="consola-uml" class="bg-slate-950 border border-slate-800 rounded-lg p-2 h-24 overflow-y-auto text-[10px] font-mono text-slate-300 space-y-1">
+                        <div class="text-sky-400">&gt; Esperando inicialización de contexto WebGL...</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Orden estricto de dependencias (ES6+ clásico sin import/export ni type="module") -->
+    <!-- 1. Datos de los 4 Reinos -->
+    <script src="src/data/reinos.js"></script>
+
+    <!-- 2. Clases Abstractas (2) -->
+    <script src="src/abstracts/Entidad.js"></script>
+    <script src="src/abstracts/ElementoEscenario.js"></script>
+
+    <!-- 3. Interfaces (2) -->
+    <script src="src/interfaces/IAtacante.js"></script>
+    <script src="src/interfaces/IInteractuable.js"></script>
+
+    <!-- 4. Patrones Strategy y Observer -->
+    <script src="src/patterns/EstrategiaArma.js"></script>
+    <script src="src/patterns/GestorEventos.js"></script>
+
+    <!-- 5. Clases del Modelo (10) -->
+    <script src="src/models/Arma.js"></script>
+    <script src="src/models/Personaje.js"></script>
+    <script src="src/models/Aliado.js"></script>
+    <script src="src/models/Enemigo.js"></script>
+    <script src="src/models/Herrero.js"></script>
+    <script src="src/models/Cofre.js"></script>
+    <script src="src/models/PuertaPortal.js"></script>
+    <script src="src/models/Mision.js"></script>
+    <script src="src/models/ZonaJuego.js"></script>
+    <script src="src/models/Reino.js"></script>
+
+    <!-- 6. Patrón Factory Method -->
+    <script src="src/patterns/FabricaEntidades.js"></script>
+
+    <!-- 7. Gráficos y Ambientación WebGL -->
+    <script src="src/graphics/texturas.js"></script>
+
+    <!-- 8. Controladores de Casos de Uso (5) -->
+    <script src="src/controllers/ControladorExploracion.js"></script>
+    <script src="src/controllers/ControladorCombate.js"></script>
+    <script src="src/controllers/ControladorForja.js"></script>
+    <script src="src/controllers/ControladorMisiones.js"></script>
+    <script src="src/controllers/ControladorReinos.js"></script>
+
+    <!-- 9. Escena Principal Phaser y Arranque WebGL -->
+    <script src="src/scenes/JuegoScene.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+@startuml diagrama_clases
+skinparam shadowing false
+skinparam backgroundColor #0b1120
+skinparam defaultFontName Inter
+skinparam defaultFontColor #e2e8f0
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam class {
+    BackgroundColor #111c33
+    BorderColor #38bdf8
+    FontColor #f8fafc
+    HeaderBackgroundColor #1e293b
+}
+
+title Diagrama de Clases UML - God of War 2D WebGL (Arquitectura POO Modular)
+
+package "Clases Abstractas (src/abstracts/)" {
+    abstract class Entidad {
+        +idEntidad: number
+        +nombre: string
+        +vidaMax: number
+        +vidaActual: number
+        +velocidad: number
+        +{abstract} actualizar(dt): void
+        +{abstract} recibirDano(cantidad): number
+        +estaVivo(): boolean
+    }
+
+    abstract class ElementoEscenario {
+        +idElemento: string
+        +col: number
+        +fila: number
+        +activo: boolean
+        +{abstract} interactuar(personaje): object
+        +desactivar(): void
+    }
+}
+
+package "Interfaces (src/interfaces/)" {
+    interface IAtacante {
+        +atacar(objetivo): number
+        +calcularDano(): number
+        +{static} verificar(instancia): boolean
+    }
+
+    interface IInteractuable {
+        +puedeInteractuar(personaje): boolean
+        +ejecutarInteraccion(personaje): object
+        +{static} verificar(instancia): boolean
+    }
+}
+
+package "Modelos de Dominio (src/models/)" {
+    class Personaje {
+        +furiaMax: number
+        +furiaActual: number
+        +nivel: number
+        +experiencia: number
+        +armaduraTotal: number
+        +armaEquipada: Arma
+        +actualizar(dt): void
+        +recibirDano(cantidad): number
+        +atacar(objetivo, mult): number
+        +calcularDano(mult): number
+        +activarFuria(): boolean
+        +cambiarArma(): Arma
+        +curarCompleto(): number
+    }
+
+    class Aliado {
+        +rutaPasos: Array
+        +rangoApoyo: number
+        +danoFlecha: number
+        +actualizar(dt): void
+        +recibirDano(cantidad): number
+        +atacar(objetivo, nivel): number
+        +calcularDano(nivel, esJefe): number
+        +registrarPaso(x, y): void
+    }
+
+    class Enemigo {
+        +tipoEnemigo: string
+        +danoBase: number
+        +expOtorgada: number
+        +rangoAtaque: number
+        +esJefe: boolean
+        +actualizar(dt): void
+        +recibirDano(cantidad): number
+        +atacar(objetivo, bono): number
+        +calcularDano(bono): number
+        +soltarBotin(): object
+    }
+
+    class Herrero {
+        +especialidad: string
+        +dialogoSaludo: string
+        +actualizar(dt): void
+        +recibirDano(cantidad): number
+        +puedeInteractuar(personaje): boolean
+        +ejecutarInteraccion(personaje): object
+    }
+
+    class Arma {
+        +idArma: number
+        +nombre: string
+        +danoBase: number
+        +nivelMejora: number
+        +elemento: string
+        +estrategiaAtaque: EstrategiaArma
+        +golpear(mult): number
+        +subirNivel(): number
+        +obtenerAlcance(): number
+        +ejecutarEfectoVisual(esc, x, y, dir): void
+    }
+
+    class Cofre {
+        +tipoRecompensa: string
+        +cantidad: number
+        +abierto: boolean
+        +interactuar(personaje): object
+        +puedeInteractuar(personaje): boolean
+        +ejecutarInteraccion(personaje): object
+    }
+
+    class PuertaPortal {
+        +tipoAcceso: string
+        +destino: string
+        +requiereLlave: boolean
+        +interactuar(personaje, ctx): object
+        +puedeInteractuar(personaje, ctx): boolean
+        +ejecutarInteraccion(personaje, ctx): object
+    }
+
+    class Mision {
+        +idMision: number
+        +titulo: string
+        +descripcion: string
+        +recompensaExp: number
+        +recompensaMaterial: number
+        +objetivoActual: number
+        +metaCantidad: number
+        +completada: boolean
+        +iniciarMision(): void
+        +avanzarProgreso(cant): boolean
+        +completarMision(): void
+    }
+
+    class Reino {
+        +idReino: number
+        +nombre: string
+        +nivelRecomendado: number
+        +estaDesbloqueado: boolean
+        +porcentajeExploracion: number
+        +desbloquearAcceso(): void
+        +actualizarProgreso(pct): void
+        +agregarZona(zona): void
+    }
+
+    class ZonaJuego {
+        +idZona: string
+        +nombre: string
+        +esOscura: boolean
+        +mapaGrid: Array
+        +radioLuz: number
+        +esMuro(col, fila): boolean
+        +esTransitable(col, fila): boolean
+        +tieneLineaVision(x1, y1, x2, y2): boolean
+    }
+}
+
+package "Patrones de Diseño (src/patterns/)" {
+    abstract class EstrategiaArma <<Strategy>> {
+        +nombreEstrategia: string
+        +alcanceBase: number
+        +cooldownMs: number
+        +obtenerAlcance(): number
+        +obtenerCooldown(): number
+        +calcularDano(base, niv, mult): number
+        +{abstract} ejecutarEfectoVisual(esc, x, y, dir): void
+    }
+
+    class EstrategiaHacha
+    class EstrategiaEspadasCaos
+    class EstrategiaEspadaOlimpo
+
+    class FabricaEntidades <<Factory Method>> {
+        +crearEnemigoNormal(def, idx): Enemigo
+        +crearSubJefe(def, idx): Enemigo
+        +crearJefe(def, idx): Enemigo
+        +crearCofre(def, abierto): Cofre
+        +crearPuertaPortal(...): PuertaPortal
+        +crearHerrero(npcDef, idR): Herrero
+        +crearArma(...): Arma
+        +crearZonasReino(cfg): ZonaJuego[]
+    }
+
+    class GestorEventos <<Observer>> {
+        +suscriptores: Map
+        +suscribir(evento, cb): Function
+        +desuscribir(evento, cb): void
+        +publicar(evento, datos): void
+        +limpiar(): void
+    }
+}
+
+package "Controladores (src/controllers/)" {
+    class ControladorExploracion <<control>> {
+        +actualizarMovimientoKratos(dt, ok): void
+        +actualizarIluminacionKratos(): void
+        +abrirCofre(item): void
+        +ejecutarInteraccionContexto(): void
+        +ejecutarGuardarNube(): void
+    }
+
+    class ControladorCombate <<control>> {
+        +crearEnemigoEnMapa(...): object
+        +ejecutarAtaqueKratos(): void
+        +actualizarAtreus(dt): void
+        +actualizarEnemigos(delta): void
+        +procesarMuerteEnemigo(reg): void
+    }
+
+    class ControladorForja <<control>> {
+        +abrirModalHerrero(herrero): void
+        +calcularCostoForja(): object
+        +forjarArmaEnHerrero(): void
+        +restaurarVidaEnHerrero(): void
+    }
+
+    class ControladorMisiones <<control>> {
+        +obtenerMisionActiva(): Mision
+        +procesarEnemigoDerrotado(datos): void
+        +completarMisionActual(): void
+        +subirNivelKratosSiAplica(): void
+    }
+
+    class ControladorReinos <<control>> {
+        +cargarEscenarioReino(...): void
+        +procesarAccesoPuertaPortal(item): void
+        +guardarCheckpointReino(idR): void
+        +generarDropLlaveCamara(...): void
+    }
+}
+
+' Herencia (Abstractas -> Modelos)
+Entidad <|-- Personaje
+Entidad <|-- Aliado
+Entidad <|-- Enemigo
+Entidad <|-- Herrero
+ElementoEscenario <|-- Cofre
+ElementoEscenario <|-- PuertaPortal
+
+' Implementación de Interfaces
+IAtacante <|.. Personaje
+IAtacante <|.. Aliado
+IAtacante <|.. Enemigo
+IInteractuable <|.. Herrero
+IInteractuable <|.. Cofre
+IInteractuable <|.. PuertaPortal
+
+' Patrón Strategy
+EstrategiaArma <|-- EstrategiaHacha
+EstrategiaArma <|-- EstrategiaEspadasCaos
+EstrategiaArma <|-- EstrategiaEspadaOlimpo
+Arma o-- "1" EstrategiaArma : estrategiaAtaque
+
+' Asociaciones de Modelos
+Personaje "1" o-- "1..3" Arma : equipa
+Reino "1" *-- "1..*" ZonaJuego : contiene
+Reino "1" --> "1..*" Mision : posee
+
+' Patrón Factory Method
+FabricaEntidades ..> Enemigo : <<crea>>
+FabricaEntidades ..> Cofre : <<crea>>
+FabricaEntidades ..> PuertaPortal : <<crea>>
+FabricaEntidades ..> Herrero : <<crea>>
+FabricaEntidades ..> Arma : <<crea>>
+FabricaEntidades ..> ZonaJuego : <<crea>>
+
+' Controladores -> Patrones y Modelos
+ControladorExploracion --> GestorEventos : publica
+ControladorExploracion --> FabricaEntidades : usa
+ControladorExploracion --> Cofre : abre
+ControladorExploracion --> ZonaJuego : explora
+
+ControladorCombate --> GestorEventos : publica
+ControladorCombate --> FabricaEntidades : usa
+ControladorCombate --> Personaje : controla
+ControladorCombate --> Aliado : dirige
+ControladorCombate --> Enemigo : gestiona
+
+ControladorForja --> Herrero : atiende
+ControladorForja --> Arma : mejora
+
+ControladorMisiones --> GestorEventos : suscribe
+ControladorMisiones --> Mision : gestiona
+
+ControladorReinos --> GestorEventos : publica
+ControladorReinos --> FabricaEntidades : usa
+ControladorReinos --> Reino : desbloquea
+ControladorReinos --> PuertaPortal : valida
+
+@enduml
